@@ -1,4 +1,4 @@
-# AmericasLauncher 离线版（中文）
+# AmericasLauncher 完全离线中文版
 
 **完全离线、默认简体中文、解压即用的 AmericasLauncher Windows 包** —— 预装 vodka-continued + 全部运行库 + 修改器，选好游戏 exe 直接启动，全程不联网。GitHub Actions 每 6 小时自动追溯上游更新并发布新版。
 
@@ -11,7 +11,7 @@
 
 ## ⬇️ 一键下载
 
-### 👉 [下载最新中文离线包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)
+### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)
 
 [全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
@@ -192,3 +192,20 @@ scripts/make_package.py ──────────────────�
 - 上游若改动补丁锚点，自动构建停在 apply 检查并报错，这是预期行为。
 
 </details>
+
+---
+
+## ⭐ Star History
+
+觉得有用就点个 Star ⭐，上游出新版这里会自动跟进发布。
+
+[![Star History Chart](https://api.star-history.com/svg?repos=alobcn/americas-launcher-offline-cn&type=Date)](https://star-history.com/#alobcn/americas-launcher-offline-cn&Date)
+
+## 🙏 致谢
+
+- [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（isaac-btw）——上游启动器，GPL-3.0
+- vodka-continued（ClemEsBot1）——默认 runner
+- VISE / Kerosene ——loader 与中文修改器
+- [larp-exit-game](https://github.com/Geofferey/larp-exit-game)（Geofferey）——Exit Game，GPL-3.0
+
+本仓库补丁与脚本为 GPL-3.0；各组件许可证见包内 licenses，厂商运行库（DLSS/Streamline 等）再分发受其许可证限制，定位内部使用。本项目与 Rockstar Games 无关，不含任何游戏文件。
