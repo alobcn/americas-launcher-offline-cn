@@ -11,7 +11,7 @@
 
 ## ⬇️ 一键下载
 
-### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)
+### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN.zip)
 
 [全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
@@ -134,7 +134,7 @@
 1. `track-upstream.yml` 每 6 小时比对上游 AmericasLauncher、vodka-continued、LarpCity、Darner、Homestead、Tequila、Kerosene、VISE、larp-exit-game 的最新版；
 2. 有变化 → 更新并提交 `manifest.json` → 显式 dispatch 构建；
 3. `build-release.yml` 在 windows-latest 上 clone 锁定 tag → 验证并套用补丁 → .NET 8 自包含 publish → 拉 vodka 包/运行库/修改器（全部 SHA-256 校验）→ 组装中文 bundle zip → 发 Release；
-4. 版本号：`v<上游版本>-offline.<rev>`，如 `v3.6.8-offline.2`。
+4. 版本号直接用上游版本，如 `v3.6.8`；同版本重发覆盖同一 Release。
 
 维护：Actions 已启用（Workflow permissions: Read and write）。补丁冲突时 build 失败并指出文件，本地 rebase 后推送：
 
@@ -153,11 +153,11 @@ python3 scripts/verify_patches.py /tmp/upstream
 |---|---|
 | 中文 UI、预装 runner、选 exe 进游戏（RTX 3080 Ti 实机，2026-12-29） | ✅ 通过 |
 | 账号选择页空格过 PLAYER | ✅ 通过 |
-| offline.1 首启下载 D3D12（缺 `d3d12SDKLayers.dll`） | ✅ offline.2 已修复，打包强制校验全部启动标记 |
+| 旧版首启下载 D3D12（缺 `d3d12SDKLayers.dll`） | ✅ 当前版已修复，打包强制校验全部启动标记 |
 | 补丁对上游干净 apply、zip 完整性、关键文件清单 | ✅ 本地构建验证 |
-| offline.2 断网首启零下载 | ⏳ 待实机 |
+| 断网首启零下载 | ⏳ 待实机 |
 | VISE/Kerosene 修改器菜单实机 | ⏳ 待实机（兼容为脚本识别 + 社区实测口径） |
-| Actions 自动构建发布（v3.6.8-offline.2） | ✅ 首跑成功，一键链接可达 |
+| Actions 自动构建发布（v3.6.8） | ✅ 首跑成功，一键链接可达 |
 
 </details>
 
