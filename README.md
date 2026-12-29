@@ -49,6 +49,43 @@
 - **第一次启动很慢？** 着色器缓存与显卡/驱动绑定，无法预置，首次运行本机编译属正常，之后就快了。
 - **DLSS 帧生成没开？** 需在 Windows 设置 → 游戏 → 图形 里开启硬件加速 GPU 计划并重启，可选。
 
+## 🛠️ 自定义指引（照着做就能改）
+
+<details>
+<summary><b>打包某个 mod</b></summary>
+
+1. **来源要求**：只用官方 Release，并拿到 SHA-256（官方 SHA256SUMS/.sha256 或自己下载后算）。来历不明的 trainer 不要进包。
+2. **登记版本**：在 `manifest.json` 的 `components` 加条目：`name / version / sourceUrl / file / assetUrl / sha256 / size`（照 `vise`、`larp-exit-game` 的格式抄）。要自动追新版，在 `scripts/track_versions.py` 加对应追踪逻辑。
+3. **下载脚本**：在 `scripts/fetch_mods.py` 的组件列表里加你的 id，下载走共享 helper（UA/重试/哈希校验自动）。
+4. **预置路径**：在 `scripts/make_package.py` 里把文件放进包内正确位置——DLL 型 mod 放 `runners/vodka-continued/mods/`，loader 型按其官方安装方式放 runner 目录。
+5. **本地验证**：`python3 scripts/fetch_mods.py --out /tmp/bundle-test` 能下且哈希过，再本地组包检查 zip 清单。
+6. **推送**：push 后手动跑一次 Build workflow，Actions 自动出新包发 Release。
+
+原则：**只默认启用一个修改器**，多开易冲突；禁用方法写进 README（如删 `xinput1_4.dll`）。
+
+</details>
+
+<details>
+<summary><b>集合其他 runner（Darner / LarpCity / Tequila 等）</b></summary>
+
+1. `manifest.json` 已有这些组件条目（含 variant 拆分），先确认版本与哈希是最新的（track workflow 会自动更新）。
+2. **variant 选择 fail-closed**：N 卡选 `larpcity-nvidia`、A 卡选 `larpcity-amd`，别把 AMD 专用包发给 N 卡用户；选不准就宁可不打包，不要猜。
+3. 在 `scripts/make_package.py` 扩展预置逻辑：解压 runner 到 `runners/<id>/`、写激活记录、预设 `SelectedRunnerId`。
+4. **体积提示**：每个 runner 约 +35~135MB，运行库可能重复；全集合包可达 700MB+，先想清楚是否值得。
+5. 本地组包验证后推送，手动跑 Build 出包；新 runner 务必实机验证再标 ✅。
+
+</details>
+
+<details>
+<summary><b>切换语言</b></summary>
+
+1. 已下载的包：改 exe 旁 `default-language.txt` 为 `en` 或 `zh-CN`（首次启动生效；之后设置里改的语言优先于标记文件）。
+2. 构建英文包：Actions → Build → Run workflow，`include_english` 勾选 true，会多发一份 en zip。
+3. 默认语言由 `make_package.py --lang` 决定，中文包固定 `zh-CN`。
+
+</details>
+
+
 ---
 
 <details>
@@ -120,7 +157,28 @@ python3 scripts/verify_patches.py /tmp/upstream
 | 补丁对上游干净 apply、zip 完整性、关键文件清单 | ✅ 本地构建验证 |
 | offline.2 断网首启零下载 | ⏳ 待实机 |
 | VISE/Kerosene 修改器菜单实机 | ⏳ 待实机（兼容为脚本识别 + 社区实测口径） |
-| Actions 自动构建发布 | ⏳ 首跑验证中 |
+| Actions 自动构建发布（v3.6.8-offline.2） | ✅ 首跑成功，一键链接可达 |
+
+</details>
+
+<details>
+<summary><b>🏗️ 项目架构</b></summary>
+
+```
+上游 AmericasLauncher ──(track 每6h)──> manifest.json ──> build-release.yml
+组件(vodka/VISE/…) ────(track 追版本)─┘        │
+patches/0001-offline-mode.patch ────────────────┤ clone上游→验补丁→publish
+scripts/fetch_*.py (共享 _download: UA/重试/哈希) ┤ 拉 runner/运行库/mod
+scripts/make_package.py ────────────────────────┘ 组装 bundle zip → Release
+```
+
+| 层 | 职责 |
+|---|---|
+| `manifest.json` | 唯一版本真相：上游 tag + 各组件版本/来源/哈希 |
+| `patches/` + `offline/` | 离线化改动，与上游的全部差异 |
+| `scripts/fetch_*.py` | 按 manifest 拉取并校验，共享 `_download.py` |
+| `scripts/make_package.py` | 组装最终 zip（预置 runner/运行库/mod/预设配置） |
+| `.github/workflows/` | track 追更新、build 构建发布，逻辑都在 scripts 里 |
 
 </details>
 
