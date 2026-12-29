@@ -108,6 +108,9 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "make_package failed for $lang" }
           }
           Get-ChildItem dist/*.zip | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
+          # Fixed-name copy so README one-click link (releases/latest/download/...) never breaks
+          $zh = Get-ChildItem "dist/*-zh-CN-vodka-bundle.zip" | Select-Object -First 1
+          if ($zh) { Copy-Item $zh.FullName "dist/AmericasLauncher-offline-zh-CN-vodka-bundle.zip" }
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
