@@ -89,7 +89,7 @@ jobs:
       - name: Fetch vodka-continued, runtimes and bundled mods (hash-verified)
         shell: pwsh
         run: |
-          python -c "import json,pathlib,urllib.request,hashlib; m=json.load(open('manifest.json')); c=m['components']['vodka-continued']; d=pathlib.Path('build/bundle-packages'); d.mkdir(parents=True,exist_ok=True); req=urllib.request.Request(c['assetUrl'],headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}); data=urllib.request.urlopen(req,timeout=300).read(); assert hashlib.sha256(data).hexdigest()==c['sha256'], 'vodka zip sha256 mismatch'; (d/c['file']).write_bytes(data); print('vodka ok', len(data))"
+          python scripts/fetch_vodka.py --out build/bundle-packages
           if ($LASTEXITCODE -ne 0) { throw "vodka fetch failed" }
           python scripts/fetch_runtimes.py --out build/bundle-packages
           if ($LASTEXITCODE -ne 0) { throw "fetch_runtimes failed" }
