@@ -13,6 +13,10 @@ import json
 import pathlib
 import urllib.request
 
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _download import fetch  # shared UA/retry helper
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -20,10 +24,6 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "americas-launcher-offline"})
-    with urllib.request.urlopen(req, timeout=300) as resp:
-        return resp.read()
 
 
 def main() -> int:
