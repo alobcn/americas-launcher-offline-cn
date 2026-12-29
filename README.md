@@ -1,4 +1,20 @@
-# AmericasLauncher 离线版（中文 / English）
+# AmericasLauncher 离线版（中文）
+
+## ⬇️ 一键下载
+
+**[下载最新中文离线包（约 500MB，解压即用）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)**
+
+备用：[查看全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布页](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
+
+下载后三步开玩：
+
+1. 解压 zip，运行 `AmericasLauncher.exe`（默认简体中文、便携模式、完全离线）
+2. 设置里选游戏文件夹和 `game_scarlett_master.exe`（游戏本体需自备，本包不含游戏文件）
+3. 回主页点启动——vodka-continued、全部运行库、VISE/Kerosene 修改器（F4）、Exit Game 已预装，无需联网、无需再点 Install
+
+> 首次启动着色器编译较慢属正常；账号选择页按**空格**确认 PLAYER。包内含 NVIDIA DLSS/Streamline 等厂商二进制，定位内部使用。
+
+---
 
 把 [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（GPL-3.0）做成**完全离线、默认中文（或英文）、便携模式**的 Windows 包，并用 GitHub Actions **自动追溯上游更新、自动构建发布**中文 vodka-bundle zip（英文为手动选项，默认关）：
 
