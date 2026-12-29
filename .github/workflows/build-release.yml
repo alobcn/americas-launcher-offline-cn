@@ -100,11 +100,10 @@ jobs:
           foreach ($lang in $langs) {
             python scripts/make_package.py --publish publish --lang $lang `
               --version "${{ steps.ver.outputs.release }}" --vodka-bundle `
-              --out "dist/AmericasLauncher-offline-$lang.zip"
+              --out "dist/AmericasLauncher-${{ steps.ver.outputs.release }}-$lang.zip"
             if ($LASTEXITCODE -ne 0) { throw "make_package failed for $lang" }
           }
           Get-ChildItem dist/*.zip | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
-          # Single fixed-name asset: README one-click link never breaks, version is in the Release title
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -127,3 +126,18 @@ jobs:
           files: dist/*.zip
           draft: false
           prerelease: false
+
+      - name: Update README one-click link to this version
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.ver.outputs.tag }}"
+          $readme = Get-Content README.md -Raw
+          $new = $readme -replace 'releases/latest/download/AmericasLauncher-v[0-9.]+-zh-CN\.zip', "releases/latest/download/AmericasLauncher-$tag-zh-CN.zip"
+          if ($new -ne $readme) {
+            Set-Content README.md $new -NoNewline
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "README: one-click link -> $tag"
+            git push
+          } else { Write-Host "README link already current" }
