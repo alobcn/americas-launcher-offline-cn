@@ -1,0 +1,131 @@
+name: Build & release offline packages
+
+# Builds the offline patch on top of the upstream tag pinned in manifest.json
+# and publishes the Chinese vodka-bundle zip (launcher + preinstalled
+# vodka-continued + runtimes + VISE/Kerosene + larp-exit-game, ready to play).
+# English bundle is a manual option, off by default.
+# Version rule: v<upstream version>-offline.<rev>, e.g. v3.6.5-offline.1.
+# Any patch conflict or build failure fails the workflow loudly; nothing is
+# released silently.
+on:
+  workflow_dispatch:
+    inputs:
+      offline_rev:
+        description: "Offline revision number (the .N in vX.Y.Z-offline.N)"
+        required: false
+        default: "2"
+      include_english:
+        description: "Also build the English bundle (default: Chinese only)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout patch repository
+        uses: actions/checkout@v4
+
+      - name: Resolve upstream version from manifest.json
+        id: ver
+        shell: pwsh
+        run: |
+          $m = Get-Content manifest.json -Raw | ConvertFrom-Json
+          $tag = $m.upstream.tag
+          if (-not $tag) { throw "manifest.json has no upstream.tag; run track-upstream first" }
+          $version = $tag.TrimStart('v')
+          $release = "v$version-offline.${{ inputs.offline_rev }}"
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "release=$release" >> $env:GITHUB_OUTPUT
+          Write-Host "Upstream $tag -> offline release $release"
+
+      - name: Clone upstream at pinned tag
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "${{ steps.ver.outputs.tag }}" `
+            https://github.com/isaac-btw/AmericasLauncher.git upstream
+          if ($LASTEXITCODE -ne 0) { throw "upstream clone failed" }
+
+      - name: Verify patches apply cleanly
+        shell: pwsh
+        run: |
+          python scripts/verify_patches.py upstream
+          if ($LASTEXITCODE -ne 0) { throw "patch verification failed; rebase patches/ by hand" }
+          Push-Location upstream
+          foreach ($p in Get-ChildItem ../patches/*.patch) {
+            git apply --check $p.FullName
+            if ($LASTEXITCODE -ne 0) { throw "git apply --check failed for $($p.Name); rebase required" }
+            git apply $p.FullName
+            if ($LASTEXITCODE -ne 0) { throw "git apply failed for $($p.Name)" }
+            Write-Host "applied $($p.Name)"
+          }
+          Pop-Location
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish (self-contained, single-file, same as upstream)
+        shell: pwsh
+        run: |
+          dotnet publish upstream/src/AmericasLauncher/AmericasLauncher.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:Version=${{ steps.ver.outputs.version }} `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none -o publish
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
+
+      - name: Fetch vodka-continued, runtimes and bundled mods (hash-verified)
+        shell: pwsh
+        run: |
+          python -c "import json,pathlib,urllib.request,hashlib; m=json.load(open('manifest.json')); c=m['components']['vodka-continued']; d=pathlib.Path('build/bundle-packages'); d.mkdir(parents=True,exist_ok=True); data=urllib.request.urlopen(c['assetUrl']).read(); assert hashlib.sha256(data).hexdigest()==c['sha256'], 'vodka zip sha256 mismatch'; (d/c['file']).write_bytes(data); print('vodka ok', len(data))"
+          if ($LASTEXITCODE -ne 0) { throw "vodka fetch failed" }
+          python scripts/fetch_runtimes.py --out build/bundle-packages
+          if ($LASTEXITCODE -ne 0) { throw "fetch_runtimes failed" }
+          python scripts/fetch_mods.py --out build/bundle-packages
+          if ($LASTEXITCODE -ne 0) { throw "fetch_mods failed" }
+
+      - name: Assemble bundle zip(s)
+        shell: pwsh
+        run: |
+          $langs = @("zh-CN")
+          if ("${{ inputs.include_english }}" -eq "true") { $langs += "en" }
+          foreach ($lang in $langs) {
+            python scripts/make_package.py --publish publish --lang $lang `
+              --version "${{ steps.ver.outputs.release }}" --vodka-bundle `
+              --out "dist/AmericasLauncher-${{ steps.ver.outputs.release }}-win-x64-$lang-vodka-bundle.zip"
+            if ($LASTEXITCODE -ne 0) { throw "make_package failed for $lang" }
+          }
+          Get-ChildItem dist/*.zip | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmericasLauncher-${{ steps.ver.outputs.release }}
+          path: dist/*.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.release }}
+          name: Americas Launcher Offline ${{ steps.ver.outputs.release }}
+          body: |
+            Offline vodka-bundle of AmericasLauncher ${{ steps.ver.outputs.tag }} (GPL-3.0), Simplified Chinese by default.
+            Preinstalled and ready to play: vodka-continued + all runtimes + VISE/Kerosene trainer (F4) + larp-exit-game.
+            Portable and fully offline: no update checks, no downloads on first launch; pick your game folder + exe and play.
+            The game itself is not included. Component versions and sources: see `manifest.json` in the zip.
+            Bundle is ~500 MB, under GitHub's 2 GB per-asset limit; split only needed for size-limited mirrors (e.g. WebDAV via Cloudflare).
+          files: dist/*.zip
+          draft: false
+          prerelease: false

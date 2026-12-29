@@ -1,0 +1,60 @@
+name: Track upstream
+
+# Every 6 hours (and on demand): check AmericasLauncher + runner/mod releases.
+# If anything changed, commit the new manifest.json and dispatch a build.
+# A push made with GITHUB_TOKEN does not trigger other workflows, hence the
+# explicit `gh workflow run` dispatch at the end.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: track-upstream
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream versions
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/track_versions.py --check
+          code=$?
+          set -e
+          if [ "$code" = "10" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" = "0" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::track_versions.py failed with exit code $code"
+            exit "$code"
+          fi
+
+      - name: Update manifest.json
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/track_versions.py
+
+      - name: Commit manifest and dispatch build
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore: track upstream $(python3 -c "import json;print(json.load(open('manifest.json'))['upstream'].get('tag',''))")"
+          git push
+          gh workflow run build-release.yml --ref "${{ github.ref_name }}"

@@ -1,0 +1,6 @@
+dist/
+publish/
+upstream/
+*.zip
+__pycache__/
+build/
