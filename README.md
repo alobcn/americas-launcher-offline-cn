@@ -15,6 +15,8 @@
 
 [全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
+网络不畅？[迅雷网盘镜像](https://pan.xunlei.com/s/VPA0xEZemVWYuVB6BCrM5_ItA1?pwd=3327)（提取码 `3327`，镜像由维护者同步，版本以 GitHub Release 为准）
+
 ## 🎮 三步开玩
 
 | 步骤 | 操作 |
@@ -44,7 +46,7 @@
 ## ❓ 常见问题
 
 - **断网能玩吗？** 能。启动器自更新、Port Status、在线 Mods、runner/运行库下载全部离线化，首次启动也不下载任何东西。
-- **游戏本体呢？** 本包不含游戏文件，需自备；选好游戏文件夹和 `game_scarlett_master.exe` 即可。
+- **游戏本体呢？** 本包不含游戏本体，需自备 Xbox Series 1.0.2.1 构建；设置里选游戏文件夹与 `game_scarlett_master.exe`。exe 自查：大小 120,181,760 字节，SHA-256 `e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993`，对不上说明文件不完整或不对版。
 - **不想用修改器？** 删掉 `runners\vodka-continued\xinput1_4.dll` 即整体禁用，回纯净版。Exit Game 可用环境变量 `LARP_EXIT_GAME=0` 禁用。
 - **第一次启动很慢？** 着色器缓存与显卡/驱动绑定，无法预置，首次运行本机编译属正常，之后就快了。
 - **DLSS 帧生成没开？** 需在 Windows 设置 → 游戏 → 图形 里开启硬件加速 GPU 计划并重启，可选。
