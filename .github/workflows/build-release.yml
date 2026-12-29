@@ -100,13 +100,11 @@ jobs:
           foreach ($lang in $langs) {
             python scripts/make_package.py --publish publish --lang $lang `
               --version "${{ steps.ver.outputs.release }}" --vodka-bundle `
-              --out "dist/AmericasLauncher-${{ steps.ver.outputs.release }}-$lang.zip"
+              --out "dist/AmericasLauncher-offline-$lang.zip"
             if ($LASTEXITCODE -ne 0) { throw "make_package failed for $lang" }
           }
           Get-ChildItem dist/*.zip | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
-          # Fixed-name copy so README one-click link (releases/latest/download/...) never breaks
-          $zh = Get-ChildItem "dist/*-zh-CN.zip" | Select-Object -First 1
-          if ($zh) { Copy-Item $zh.FullName "dist/AmericasLauncher-offline-zh-CN.zip" }
+          # Single fixed-name asset: README one-click link never breaks, version is in the Release title
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
