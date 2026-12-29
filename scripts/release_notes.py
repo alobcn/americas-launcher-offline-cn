@@ -25,7 +25,7 @@ body = f"""## AmericasLauncher 完全离线中文版 {tag}
 
 完全离线、默认简体中文、解压即用：预装 vodka-continued + 全部运行库 + VISE/Kerosene 修改器 + Exit Game，选好游戏 exe 直接启动，全程不联网。
 
-**⬇️ 下载**：`AmericasLauncher-offline-zh-CN.zip`（约 500MB）
+**⬇️ 下载**：`AmericasLauncher-{tag}-zh-CN.zip`（约 500MB）
 
 ### 三步使用
 1. 解压，运行 `AmericasLauncher.exe`
