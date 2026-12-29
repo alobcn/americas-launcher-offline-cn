@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T05:29:30+00:00",
+  "updatedAt": "2026-12-29T13:18:55+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
     "version": "3.6.8",
@@ -125,7 +125,7 @@
       "file": "VISE-Runner-Bundle-1.2.1-windows-x64.zip",
       "assetUrl": "https://github.com/letilav0/VISE/releases/download/v1.2.1/VISE-Runner-Bundle-1.2.1-windows-x64.zip",
       "sha256": "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa",
-      "sha256Source": "SHA256SUMS.txt",
+      "sha256Source": "release-digest",
       "size": 19389362,
       "prerelease": false
     },
@@ -137,7 +137,7 @@
       "file": "larp_exit_game.dll",
       "assetUrl": "https://github.com/Geofferey/larp-exit-game/releases/download/v0.1.1/larp_exit_game.dll",
       "sha256": "c37b1ebfd6187e972e7ef47e296143e529d7e9adfa0615db331510e3a3eefe7c",
-      "sha256Source": "larp_exit_game.dll.sha256",
+      "sha256Source": "release-digest",
       "size": 226816,
       "prerelease": false
     }
