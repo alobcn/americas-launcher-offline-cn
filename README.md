@@ -71,28 +71,11 @@
 
 bundle 内含 NVIDIA DLSS/Streamline 等厂商二进制，再分发受其许可证限制，定位内部使用；VISE 为 MIT、larp-exit-game 为 GPL-3.0、Kerosene 见包内 licenses。
 
-## 推到 GitHub 后需要做的事
+## 维护说明
 
-先在 GitHub 建一个**空仓库**（不要勾选初始化 README/LICENSE），然后：
+Actions 已启用（Workflow permissions: Read and write），每 6 小时自动追溯上游，有新版自动构建发布 Release。手动触发：Actions → **Track upstream** / **Build & release offline packages** → Run workflow（可填 `offline_rev`、是否加英文包）。
 
-```bash
-cd americas-launcher-offline
-git remote add origin https://github.com/<你的账号>/americas-launcher-offline.git
-git push -u origin main
-```
-
-若拿到的是 git bundle 文件，先恢复出仓库再按上面推送：
-
-```bash
-git clone americas-launcher-offline.bundle americas-launcher-offline
-cd americas-launcher-offline
-git remote set-url origin https://github.com/<你的账号>/americas-launcher-offline.git
-git push -u origin main
-```
-
-1. 仓库 Settings → Actions → General：确认 Actions 已启用；Workflow permissions 设为 **Read and write**（track 需要提交 manifest 并 dispatch 构建，build 需要创建 Release）。
-2. 手动跑一次：Actions → **Track upstream** → Run workflow；或直接 Actions → **Build & release offline packages** → Run workflow（可填 `offline_rev`、是否加英文包）。
-3. 之后每 6 小时自动追溯；有新版自动出 Release。补丁冲突时 build 会失败并在日志里指出文件——本地 clone 新上游、改 `offline/OfflineMode.cs` 或 `scripts/generate_patch.py` 的锚点、重新生成补丁后推送即可：
+补丁冲突时 build 会失败并在日志里指出文件，本地 rebase 补丁后推送：
 
 ```bash
 git clone --depth 1 --branch <新tag> https://github.com/isaac-btw/AmericasLauncher.git /tmp/upstream
