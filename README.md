@@ -89,7 +89,7 @@ python3 scripts/verify_patches.py /tmp/upstream
 - offline.1 唯一离线漏洞：首次启动日志出现 `Downloading the D3D12 Agility SDK 1.620.2 (nuget.org)`。根因是预置只带了 `D3D12/D3D12Core.dll`，而上游 `AgilityService.EnsurePinnedRuntimeAsync` 要求 `D3D12Core.dll` 与 `d3d12SDKLayers.dll` 两个都在，缺一个就联网补。**offline.2 已修复**：`fetch_runtimes.py` 补齐 `d3d12SDKLayers.dll`（哈希校验），`make_package.py` 打包时强制校验全部启动标记文件，缺失直接停发。其余运行库标记（SDL3/DLSS/Streamline/FSR/XeSS 等）逐项核对均已预置，无其他二次下载点。
 - offline.2 新增预装修改器：VISE v1.2.1 loader + 其离线 Kerosene（唯一默认修改器，游戏内 **F4** 开菜单，简体中文；VISE 自带菜单 vise-menu.asi 已禁用避免双菜单打架，ViceHook 只用 VISE 包内版本不混装），及 larp-exit-game v0.1.1（暂停菜单 Exit Game 真退出，`LARP_EXIT_GAME=0` 可禁用）。VISE/Kerosene 与 vodka-continued 1.1.3 的兼容为安装脚本识别 + 社区实测口径，本包组合尚未实机验证修改器菜单。
 - 本地构建：补丁对上游 v3.6.8 干净 apply、Linux 交叉编译 win-x64 成功、zip 完整性与关键文件清单校验通过。
-- **未验证**：offline.2 断网首启零下载、修改器菜单实机、Actions 首跑（仓库尚未推送）。
+- **未验证**：offline.2 断网首启零下载、修改器菜单实机、Actions 首跑。
 
 ## 已知限制与合规
 
