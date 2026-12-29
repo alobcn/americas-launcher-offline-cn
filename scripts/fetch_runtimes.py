@@ -18,7 +18,11 @@ import io
 import json
 import pathlib
 import urllib.request
+import sys
 import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _download import fetch  # shared UA/retry helper
 
 DLSS = "https://github.com/NVIDIA/DLSS/raw/9981c6350dc58c0ce21f024fd65e31e851c31689"
 FSR = ("https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/"
