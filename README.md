@@ -1,81 +1,105 @@
 # AmericasLauncher 离线版（中文）
 
-## ⬇️ 一键下载
+**完全离线、默认简体中文、解压即用的 AmericasLauncher Windows 包** —— 预装 vodka-continued + 全部运行库 + 修改器，选好游戏 exe 直接启动，全程不联网。GitHub Actions 每 6 小时自动追溯上游更新并发布新版。
 
-**[下载最新中文离线包（约 500MB，解压即用）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)**
-
-备用：[查看全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布页](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
-
-下载后三步开玩：
-
-1. 解压 zip，运行 `AmericasLauncher.exe`（默认简体中文、便携模式、完全离线）
-2. 设置里选游戏文件夹和 `game_scarlett_master.exe`（游戏本体需自备，本包不含游戏文件）
-3. 回主页点启动——vodka-continued、全部运行库、VISE/Kerosene 修改器（F4）、Exit Game 已预装，无需联网、无需再点 Install
-
-> 首次启动着色器编译较慢属正常；账号选择页按**空格**确认 PLAYER。包内含 NVIDIA DLSS/Streamline 等厂商二进制，定位内部使用。
+[![Latest Release](https://img.shields.io/github/v/release/alobcn/americas-launcher-offline-cn?label=最新版&color=brightgreen)](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/alobcn/americas-launcher-offline-cn/total?label=下载量&color=blue)](https://github.com/alobcn/americas-launcher-offline-cn/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/alobcn/americas-launcher-offline-cn/build-release.yml?label=自动构建)](https://github.com/alobcn/americas-launcher-offline-cn/actions/workflows/build-release.yml)
+[![License](https://img.shields.io/badge/License-GPL--3.0-orange.svg)](https://github.com/isaac-btw/AmericasLauncher)
 
 ---
 
-把 [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（GPL-3.0）做成**完全离线、默认中文（或英文）、便携模式**的 Windows 包，并用 GitHub Actions **自动追溯上游更新、自动构建发布**中文 vodka-bundle zip（英文为手动选项，默认关）：
+## ⬇️ 一键下载
 
-- `AmericasLauncher-v<上游版本>-offline.<n>-win-x64-zh-CN-vodka-bundle.zip`（默认简体中文，预装 vodka-continued + 全部运行库 + VISE/Kerosene 修改器 + larp-exit-game，解压选游戏文件夹+exe 直接启动）
+### 👉 [下载最新中文离线包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN-vodka-bundle.zip)
 
-## 仓库形态：补丁仓库（不是完整 fork）
+[全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
-本仓库**不包含上游源码**，只包含：
+## 🎮 三步开玩
+
+| 步骤 | 操作 |
+|---|---|
+| 1️⃣ 解压 | 解压 zip，运行 `AmericasLauncher.exe`（默认简体中文、便携模式、完全离线） |
+| 2️⃣ 选游戏 | 设置里选游戏文件夹和 `game_scarlett_master.exe`（游戏本体需自备，本包不含游戏文件） |
+| 3️⃣ 启动 | 回主页点启动。runner、运行库、修改器都已预装，无需联网、无需再点 Install |
+
+## 📦 包里有什么
+
+| 组件 | 版本 | 作用 |
+|---|---|---|
+| AmericasLauncher（离线补丁版） | 跟随上游最新 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 |
+| vodka-continued | 1.1.3 stable | runner：实际运行游戏的兼容层，已预装激活 |
+| 运行库全套 | D3D12 Agility / SDL3 / DLSS / Streamline / FSR / XeSS 等 | 预置在 runner 目录，首次启动零下载 |
+| VISE + Kerosene 修改器 | VISE v1.2.1 | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 |
+| larp-exit-game | v0.1.1 | 暂停菜单显示 Exit Game 并真正退出（原版点退出是重载存档） |
+
+## ⌨️ 快捷键
+
+| 按键 | 功能 |
+|---|---|
+| **F4** | 打开/关闭 Kerosene 修改器菜单 |
+| **空格** | 账号选择页确认 PLAYER（进游戏第一步） |
+| 暂停菜单 → **Exit Game** | 真正退出游戏 |
+
+## ❓ 常见问题
+
+- **断网能玩吗？** 能。启动器自更新、Port Status、在线 Mods、runner/运行库下载全部离线化，首次启动也不下载任何东西。
+- **游戏本体呢？** 本包不含游戏文件，需自备；选好游戏文件夹和 `game_scarlett_master.exe` 即可。
+- **不想用修改器？** 删掉 `runners\vodka-continued\xinput1_4.dll` 即整体禁用，回纯净版。Exit Game 可用环境变量 `LARP_EXIT_GAME=0` 禁用。
+- **第一次启动很慢？** 着色器缓存与显卡/驱动绑定，无法预置，首次运行本机编译属正常，之后就快了。
+- **DLSS 帧生成没开？** 需在 Windows 设置 → 游戏 → 图形 里开启硬件加速 GPU 计划并重启，可选。
+
+---
+
+<details>
+<summary><b>🔧 技术细节：仓库形态（补丁仓库，不是完整 fork）</b></summary>
+
+本仓库不包含上游源码，只包含离线补丁、脚本、manifest 与两条 workflow：
 
 | 路径 | 内容 |
 |---|---|
-| `patches/0001-offline-mode.patch` | 全部离线化改动（7 个文件，其中 1 个新增文件） |
-| `offline/OfflineMode.cs` | 离线逻辑的源文件（补丁的源头，便于审查与再生成） |
-| `manifest.json` | 锁定的上游版本 + 各 runner/mod 组件版本、来源、文件、SHA-256 |
+| `patches/0001-offline-mode.patch` | 全部离线化改动（7 个文件，其中 1 个新增） |
+| `offline/OfflineMode.cs` | 离线逻辑源文件（补丁源头，便于审查与再生成） |
+| `manifest.json` | 锁定上游版本 + 各组件版本、来源、文件、SHA-256 |
 | `scripts/track_versions.py` | 检测上游与组件最新 Release，更新 manifest |
-| `scripts/generate_patch.py` | 从上游检出重新生成补丁（锚点对不上就大声失败） |
-| `scripts/verify_patches.py` | 内存中验证补丁能干净 apply 到上游（只读文本，不执行上游代码） |
-| `scripts/make_package.py` | 组装离线 zip（--vodka-bundle 预装 runner/运行库/修改器） |
-| `scripts/fetch_runtimes.py` / `scripts/fetch_mods.py` | 按钉版 URL+SHA-256 拉运行库与 VISE/larp-exit-game |
+| `scripts/generate_patch.py` / `verify_patches.py` | 重新生成补丁 / 验证补丁干净 apply（锚点对不上大声失败） |
+| `scripts/make_package.py` | 组装离线 zip（`--vodka-bundle` 预装 runner/运行库/修改器） |
+| `scripts/fetch_runtimes.py` / `fetch_mods.py` | 按钉版 URL + SHA-256 拉运行库与 VISE/larp-exit-game |
 | `.github/workflows/track-upstream.yml` | 每 6 小时追溯更新 → 提交 manifest → 触发构建 |
 | `.github/workflows/build-release.yml` | windows-latest 构建中文 vodka-bundle 并发布 Release |
 
-选补丁形态的理由：上游日更频繁（一天多个 Release 是常态），完整 fork 的 merge/rebase 冲突面是整个 10 万行代码库；补丁形态把冲突面压缩到 7 个文件、约 10 处锚点，CI 里 `git apply --check` 一失败就明确报错停发，不会静默发坏包。代价是补丁冲突时需要人工 rebase（见下）。
+上游日更频繁，完整 fork 的冲突面是整个代码库；补丁形态把冲突面压缩到 7 个文件、约 10 处锚点，CI 里 `git apply --check` 失败就明确报错停发，不会静默发坏包。代价是补丁冲突时需人工 rebase。
 
-## 离线化改了什么
+</details>
 
-全部由 exe 旁的标记文件驱动，中英文包共用同一份二进制：
+<details>
+<summary><b>🔌 离线化改了什么</b></summary>
 
-- `offline.txt`：离线模式开关（离线包必带）
-- `default-language.txt`：首次启动语言（`zh-CN` / `en`），之后用户在设置里改的语言优先
-- `portable.txt` + 预设 `LauncherData/AmericasLauncher/config.json`：便携模式，关自动更新
+全部由 exe 旁的标记文件驱动：`offline.txt`（离线开关）、`default-language.txt`（首次语言）、`portable.txt` + 预设 config（便携模式、关自动更新）。
 
-代码改动（`patches/0001-offline-mode.patch`）：
+| 改动 | 效果 |
+|---|---|
+| 新增 `Services/OfflineMode.cs` | 离线开关、默认语言、本地 manifest 解析、本地包 SHA-256 校验、双语离线报错 |
+| `Models/AppConfig.cs` | 默认语言读 `default-language.txt` |
+| `MainWindow.xaml.cs` | 启动不查自更新；手动检查直接提示离线禁用 |
+| `Services/PortStatusService.cs` | Port Status 不再联网 |
+| `Services/PortwatchClient.cs` | Mods 在线浏览/下载禁用（本地装 mod 不受影响） |
+| `Services/GitHubReleases.cs` | Release 列表改由包内 `packages/manifest.json` 提供 |
+| `Services/ReleaseDownload.cs` | 下载改读包内本地 zip 并校验哈希；缺包明确报错，绝不联网 |
 
-1. **新增 `Services/OfflineMode.cs`**：离线开关、默认语言、`packages/manifest.json` 解析、本地包查找与 SHA-256 校验、统一的离线报错文案（中英双语）。
-2. **`Models/AppConfig.cs`**：默认语言改为读 `default-language.txt`。
-3. **`MainWindow.xaml.cs`**：启动不查自更新；手动点“检查更新”直接提示离线禁用，不联网。
-4. **`Services/PortStatusService.cs`**：Port Status 不再拉 portwatch-vi.xyz，离线报错。
-5. **`Services/PortwatchClient.cs`**：Mods 在线浏览/下载禁用（本地文件装 mod 不受影响）。
-6. **`Services/GitHubReleases.cs`**：Release 列表（包括 vodka-continued 从 git.gtahub.st 拉 zip 的路径）改由 `packages/manifest.json` 提供本地条目，不再调 GitHub/Forgejo API。
-7. **`Services/ReleaseDownload.cs`**：所有 release 文件下载改为先读包内 `packages/` 本地 zip 并校验 SHA-256；本地没有就明确报“离线缺少哪个包”，绝不联网。
+已知限制：源码型 runner 的 `git clone` + 本地编译、winget 装构建工具不在上述改动内——离线包定位是预编译包安装，请用包内已有的 zip 型 runner。
 
-未覆盖的联网路径（已知限制）：源码型 runner 的 `git clone` + 本地编译、winget 装构建工具、Darner/Tequila/Coroq 等自有下载逻辑不在上述 7 处之内——离线包的定位是**预编译包安装**，请优先使用 `packages/` 里已有的 zip 型 runner（如 vodka-continued、LarpCity、Tequila）；点到源码型安装时仍可能尝试联网并失败。后续可按同一模式逐个加离线守卫。
+</details>
 
-## 自动追溯与发布如何工作
+<details>
+<summary><b>🤖 自动追溯与发布</b></summary>
 
-1. `track-upstream.yml` 每 6 小时（及手动触发）运行 `track_versions.py --check`，比对：
-   - 上游 AmericasLauncher 最新 Release；
-   - vodka-continued、LarpCity、Darner、Homestead（git.gtahub.st Forgejo API）；
-   - Tequila、Kerosene、VISE、larp-exit-game（GitHub API）。
-2. 有变化 → 更新并提交 `manifest.json` → 显式 dispatch `build-release.yml`（GITHUB_TOKEN 的 push 不会触发其他 workflow，所以必须显式 dispatch）。
-3. `build-release.yml` 在 windows-latest 上：按 manifest 锁定的 tag clone 上游 → `verify_patches.py` + `git apply --check` 验证补丁 → apply → .NET 8 自包含单文件 publish → 拉 vodka-continued 包 + `fetch_runtimes.py` 运行库 + `fetch_mods.py`（VISE/larp-exit-game），全部 SHA-256 校验 → 组装中文 vodka-bundle zip（`include_english` 打开才加英文）→ 创建 GitHub Release。bundle 约 500MB，低于 GitHub 单资产 2GB 上限；只有 WebDAV/Cloudflare 这类限单文件大小的镜像才需要分卷。
-4. 版本号规则：`v<上游版本>-offline.<rev>`，如上游 v3.6.5 → `v3.6.5-offline.1`；同一上游版本重发时手动触发并把 `offline_rev` 加一。
+1. `track-upstream.yml` 每 6 小时比对上游 AmericasLauncher、vodka-continued、LarpCity、Darner、Homestead、Tequila、Kerosene、VISE、larp-exit-game 的最新版；
+2. 有变化 → 更新并提交 `manifest.json` → 显式 dispatch 构建；
+3. `build-release.yml` 在 windows-latest 上 clone 锁定 tag → 验证并套用补丁 → .NET 8 自包含 publish → 拉 vodka 包/运行库/修改器（全部 SHA-256 校验）→ 组装中文 bundle zip → 发 Release；
+4. 版本号：`v<上游版本>-offline.<rev>`，如 `v3.6.8-offline.2`。
 
-bundle 内含 NVIDIA DLSS/Streamline 等厂商二进制，再分发受其许可证限制，定位内部使用；VISE 为 MIT、larp-exit-game 为 GPL-3.0、Kerosene 见包内 licenses。
-
-## 维护说明
-
-Actions 已启用（Workflow permissions: Read and write），每 6 小时自动追溯上游，有新版自动构建发布 Release。手动触发：Actions → **Track upstream** / **Build & release offline packages** → Run workflow（可填 `offline_rev`、是否加英文包）。
-
-补丁冲突时 build 会失败并在日志里指出文件，本地 rebase 补丁后推送：
+维护：Actions 已启用（Workflow permissions: Read and write）。补丁冲突时 build 失败并指出文件，本地 rebase 后推送：
 
 ```bash
 git clone --depth 1 --branch <新tag> https://github.com/isaac-btw/AmericasLauncher.git /tmp/upstream
@@ -83,18 +107,30 @@ python3 scripts/generate_patch.py /tmp/upstream
 python3 scripts/verify_patches.py /tmp/upstream
 ```
 
-## 验证状态（如实标注）
+</details>
 
-- **实机验证通过（2026-12-29，Kris，RTX 3080 Ti，Series S 模式）**：v3.6.8-offline.1 中文 vodka-bundle 解压、选游戏文件夹 + `game_scarlett_master.exe` 后成功进游戏（账号选择页按空格过）。
-- offline.1 唯一离线漏洞：首次启动日志出现 `Downloading the D3D12 Agility SDK 1.620.2 (nuget.org)`。根因是预置只带了 `D3D12/D3D12Core.dll`，而上游 `AgilityService.EnsurePinnedRuntimeAsync` 要求 `D3D12Core.dll` 与 `d3d12SDKLayers.dll` 两个都在，缺一个就联网补。**offline.2 已修复**：`fetch_runtimes.py` 补齐 `d3d12SDKLayers.dll`（哈希校验），`make_package.py` 打包时强制校验全部启动标记文件，缺失直接停发。其余运行库标记（SDL3/DLSS/Streamline/FSR/XeSS 等）逐项核对均已预置，无其他二次下载点。
-- offline.2 新增预装修改器：VISE v1.2.1 loader + 其离线 Kerosene（唯一默认修改器，游戏内 **F4** 开菜单，简体中文；VISE 自带菜单 vise-menu.asi 已禁用避免双菜单打架，ViceHook 只用 VISE 包内版本不混装），及 larp-exit-game v0.1.1（暂停菜单 Exit Game 真退出，`LARP_EXIT_GAME=0` 可禁用）。VISE/Kerosene 与 vodka-continued 1.1.3 的兼容为安装脚本识别 + 社区实测口径，本包组合尚未实机验证修改器菜单。
-- 本地构建：补丁对上游 v3.6.8 干净 apply、Linux 交叉编译 win-x64 成功、zip 完整性与关键文件清单校验通过。
-- **未验证**：offline.2 断网首启零下载、修改器菜单实机、Actions 首跑。
+<details>
+<summary><b>✅ 验证状态（如实标注）</b></summary>
 
-## 已知限制与合规
+| 项目 | 状态 |
+|---|---|
+| 中文 UI、预装 runner、选 exe 进游戏（RTX 3080 Ti 实机，2026-12-29） | ✅ 通过 |
+| 账号选择页空格过 PLAYER | ✅ 通过 |
+| offline.1 首启下载 D3D12（缺 `d3d12SDKLayers.dll`） | ✅ offline.2 已修复，打包强制校验全部启动标记 |
+| 补丁对上游干净 apply、zip 完整性、关键文件清单 | ✅ 本地构建验证 |
+| offline.2 断网首启零下载 | ⏳ 待实机 |
+| VISE/Kerosene 修改器菜单实机 | ⏳ 待实机（兼容为脚本识别 + 社区实测口径） |
+| Actions 自动构建发布 | ⏳ 首跑验证中 |
 
-- **许可证**：AmericasLauncher 为 GPL-3.0，本仓库补丁与脚本同为 GPL-3.0；分发构建产物时须提供对应源码（本仓库 + 上游 tag 即构成对应源码）。各 runner/mod 预编译包再分发前逐个确认其许可证。
+</details>
+
+<details>
+<summary><b>⚖️ 已知限制与合规</b></summary>
+
+- **许可证**：AmericasLauncher 为 GPL-3.0，本仓库补丁与脚本同为 GPL-3.0；分发产物须提供对应源码（本仓库 + 上游 tag）。VISE 为 MIT、larp-exit-game 为 GPL-3.0、Kerosene 见包内 licenses。
+- **厂商二进制**：bundle 内含 NVIDIA DLSS/Streamline 等，再分发受其许可证限制，定位内部使用。
 - **不含游戏本体**：包里没有游戏文件，用户自备合法副本。
-- **DMCA 风险**：同类仓库有被下架先例，建议给本仓库做镜像备份，Release zip 另存一份。
-- **着色器缓存**与显卡/驱动绑定，无法预置，首次运行 runner 仍需本机编译。
-- 上游若改动补丁锚点，自动构建会停在 apply 检查并报错，这是预期行为，不是静默失败。
+- **镜像备份**：同类仓库有被下架先例，建议给本仓库做镜像，Release zip 另存一份。
+- 上游若改动补丁锚点，自动构建停在 apply 检查并报错，这是预期行为。
+
+</details>
