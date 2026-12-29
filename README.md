@@ -11,11 +11,13 @@
 
 ## ⬇️ 一键下载
 
-### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-offline-zh-CN.zip)
+### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-v3.6.8-zh-CN.zip)
 
 [全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
-网络不畅？[迅雷网盘镜像](https://pan.xunlei.com/s/VPA0xEZemVWYuVB6BCrM5_ItA1?pwd=3327)（提取码 `3327`，镜像由维护者同步，版本以 GitHub Release 为准）
+### 🌩️ 网络不畅？[迅雷网盘镜像](https://pan.xunlei.com/s/VPA0xEZemVWYuVB6BCrM5_ItA1?pwd=3327)（提取码 `3327`）
+
+镜像由维护者同步，版本以 GitHub Release 为准。
 
 ## 🎮 三步开玩
 
