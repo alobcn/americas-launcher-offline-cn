@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T13:12:24+00:00",
+  "updatedAt": "2026-12-30T23:33:53+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
-    "version": "3.6.11",
-    "tag": "v3.6.11",
+    "version": "3.6.13",
+    "tag": "v3.6.13",
     "sourceUrl": "https://github.com/isaac-btw/AmericasLauncher",
-    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.6.11"
+    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.6.13"
   },
   "components": {
     "vodka-continued": {
       "name": "Vodka Continued",
       "variant": "windows-x64",
-      "version": "vodka-continued-1.1.4",
+      "version": "vodka-continued-1.1.5",
       "sourceUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
       "file": "vodka-continued-win64.zip",
-      "assetUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued/releases/download/vodka-continued-1.1.4/vodka-continued-win64.zip",
-      "sha256": "53bab274f4f54d1a3e7fbef260e9fb7196be7a64b2b1ca7b32d7426ed1c6f892",
+      "assetUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued/releases/download/vodka-continued-1.1.5/vodka-continued-win64.zip",
+      "sha256": "4326affaeb2796c209f64518490b2c024860bda5dbb43def6421dcdac7e570be",
       "sha256Source": "SHA256SUMS.txt",
-      "size": 39148343,
+      "size": 39556599,
       "prerelease": false
     },
     "larpcity-nvidia": {
@@ -96,25 +96,25 @@
     "homestead": {
       "name": "Homestead",
       "variant": "windows",
-      "version": "v0.5.7",
+      "version": "v0.5.8",
       "sourceUrl": "https://git.gtahub.st/seven/homestead",
-      "file": "Homestead-0.5.7.zip",
-      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.5.7/Homestead-0.5.7.zip",
-      "sha256": "2da87da1b7f20150d673a13b9770dfcf81ae02aabcaacf4aac47561731fff56a",
+      "file": "Homestead-0.5.8.zip",
+      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.5.8/Homestead-0.5.8.zip",
+      "sha256": "5e09446d0459b5ab9b2d74b5db704959250ffe80b8517e4f05ad554d87a801c4",
       "sha256Source": "SHA256SUMS.txt",
-      "size": 102777192,
+      "size": 103388887,
       "prerelease": false
     },
     "homestead-pengvin": {
       "name": "Homestead (PengVIn)",
       "variant": "pengvin",
-      "version": "v0.5.7",
+      "version": "v0.5.8",
       "sourceUrl": "https://git.gtahub.st/seven/homestead",
-      "file": "Homestead-0.5.7-pengvin.zip",
-      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.5.7/Homestead-0.5.7-pengvin.zip",
-      "sha256": "3f630d1649114c8c7f87625f5f1c1cf8e7af1fd16ad20cb7196ed2b779647de4",
+      "file": "Homestead-0.5.8-pengvin.zip",
+      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.5.8/Homestead-0.5.8-pengvin.zip",
+      "sha256": "3709dde0cf2f801a21bde19688bcef6312df74a31bcbd7d5537993bcf4bf0826",
       "sha256Source": "SHA256SUMS.txt",
-      "size": 101346199,
+      "size": 102138826,
       "prerelease": false
     },
     "vise": {
