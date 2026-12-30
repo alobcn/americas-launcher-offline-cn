@@ -166,8 +166,8 @@ python3 scripts/verify_patches.py /tmp/upstream
 | 账号选择页空格过 PLAYER | ✅ 通过 |
 | 旧版首启下载 D3D12（缺 `d3d12SDKLayers.dll`） | ✅ 当前版已修复，打包强制校验全部启动标记 |
 | 补丁对上游干净 apply、zip 完整性、关键文件清单 | ✅ 本地构建验证 |
-| 断网首启零下载 | ⏳ 待实机 |
-| VISE/Kerosene 修改器菜单实机 | ⏳ 待实机（兼容为脚本识别 + 社区实测口径） |
+| 断网首启零下载 | ✅ 实机验证通过（2026-12-30） |
+| VISE/Kerosene 修改器菜单实机（F4） | ✅ 实机验证通过（2026-12-30） |
 | Actions 自动构建发布（v3.6.8） | ✅ 首跑成功，一键链接可达 |
 
 </details>
