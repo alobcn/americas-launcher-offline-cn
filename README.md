@@ -17,6 +17,14 @@
 
 镜像由维护者同步，版本以 GitHub Release 为准。[全部版本](https://github.com/alobcn/americas-launcher-offline-cn/releases) · [最新版发布说明](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest)
 
+## 💬 QQ 交流群
+
+### GTA6 移植交流群 · 群号 1130680013
+
+<img src="assets/qq-group.png" alt="GTA6 移植交流群二维码（群号 1130680013）" width="240">
+
+扫码或搜群号加入，交流安装、mod 与故障排查。
+
 ## 🎮 三步开玩
 
 | 步骤 | 操作 |
