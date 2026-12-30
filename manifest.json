@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T07:24:54+00:00",
+  "updatedAt": "2026-12-30T13:12:24+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
     "version": "3.6.11",
@@ -48,13 +48,13 @@
     "darner": {
       "name": "Darner",
       "variant": "windows-x64",
-      "version": "v2026.12.28.01",
+      "version": "v2026.12.30.01",
       "sourceUrl": "https://git.gtahub.st/TrustNo1/Darner",
       "file": "darner.exe",
-      "assetUrl": "https://git.gtahub.st/TrustNo1/Darner/releases/download/v2026.12.28.01/darner.exe",
+      "assetUrl": "https://git.gtahub.st/TrustNo1/Darner/releases/download/v2026.12.30.01/darner.exe",
       "sha256": "",
       "sha256Source": "none-published",
-      "size": 40686592,
+      "size": 41314304,
       "prerelease": false
     },
     "tequila": {
@@ -72,25 +72,25 @@
     "kerosene-larp": {
       "name": "Kerosene (larp)",
       "variant": "larp",
-      "version": "v0.15.0-alpha",
+      "version": "v0.15.5-alpha",
       "sourceUrl": "https://github.com/ACDevkit/Kerosene",
-      "file": "Kerosene-0.15.0-alpha-larp.zip",
-      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.0-alpha/Kerosene-0.15.0-alpha-larp.zip",
-      "sha256": "480609eb6048bfa68319c38ed4b0310e8ff0346d68ae27d82520bc67fb3f90bc",
+      "file": "Kerosene-0.15.5-alpha-larp.zip",
+      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.5-alpha/Kerosene-0.15.5-alpha-larp.zip",
+      "sha256": "d8c1159554286f4cb423ab3f9dc8732b1d1e8a0ceef175598af71cc74eb6534f",
       "sha256Source": "release-digest",
-      "size": 12251134,
+      "size": 13324806,
       "prerelease": false
     },
     "kerosene-victory-darner": {
       "name": "Kerosene (victory-darner)",
       "variant": "victory-darner",
-      "version": "v0.15.0-alpha",
+      "version": "v0.15.5-alpha",
       "sourceUrl": "https://github.com/ACDevkit/Kerosene",
-      "file": "Kerosene-0.15.0-alpha-victory-darner.zip",
-      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.0-alpha/Kerosene-0.15.0-alpha-victory-darner.zip",
-      "sha256": "81c969857d45c5081376b77d2fdc1965701e415bd3a9864126dd71951efe7224",
+      "file": "Kerosene-0.15.5-alpha-victory-darner.zip",
+      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.5-alpha/Kerosene-0.15.5-alpha-victory-darner.zip",
+      "sha256": "602a640a27c4ccfacbbb2aa9e0bfa9a93eae3d27cae3893f09a11299175d25a2",
       "sha256Source": "release-digest",
-      "size": 11064710,
+      "size": 12137867,
       "prerelease": false
     },
     "homestead": {
