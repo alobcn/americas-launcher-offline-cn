@@ -42,7 +42,8 @@ body = f"""## AmericasLauncher 完全离线中文版 {tag}
 | larp-exit-game | {c['larp-exit-game']['version']} |
 
 ### 注意事项
-- 首次启动着色器编译较慢属正常；断网可玩，首启零下载
+- 首次启动着色器编译较慢属正常；断网可玩，首启零下载（✅ 已实机验证，2026-12-30）
+- VISE/Kerosene 修改器 F4 菜单 ✅ 已实机验证（2026-12-30）
 - 不想用修改器：删 `runners\\vodka-continued\\xinput1_4.dll`
 - 包内含 DLSS/Streamline 等厂商二进制，定位内部使用；GPL-3.0，源码即本仓库 + 上游 {tag}
 
