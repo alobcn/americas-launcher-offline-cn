@@ -253,7 +253,7 @@ diff --git a/src/AmericasLauncher/Models/AppConfig.cs b/src/AmericasLauncher/Mod
 diff --git a/src/AmericasLauncher/MainWindow.xaml.cs b/src/AmericasLauncher/MainWindow.xaml.cs
 --- a/src/AmericasLauncher/MainWindow.xaml.cs
 +++ b/src/AmericasLauncher/MainWindow.xaml.cs
-@@ -1733,6 +1733,12 @@
+@@ -1775,6 +1775,12 @@
  
      private async void CheckLauncherUpdate_Click(object sender, RoutedEventArgs e)
      {
@@ -266,7 +266,7 @@ diff --git a/src/AmericasLauncher/MainWindow.xaml.cs b/src/AmericasLauncher/Main
          _launcherCheckGeneration++;
          CheckLauncherUpdateButton.IsEnabled = false;
          OpenReleaseButton.Visibility = Visibility.Collapsed;
-@@ -1871,6 +1877,8 @@
+@@ -1913,6 +1919,8 @@
  
      private async Task AutoCheckUpdateAsync()
      {

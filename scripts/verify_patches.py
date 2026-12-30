@@ -23,23 +23,34 @@ def apply_in_memory(original: str, patch_lines, rel: str) -> str:
         m = HUNK.match(patch_lines[i])
         if not m:
             raise SystemExit(f"{rel}: expected hunk header, got {patch_lines[i]!r}")
-        start = int(m.group(1)) - 1 if int(m.group(1)) > 0 else 0
-        if start < pos:
-            raise SystemExit(f"{rel}: overlapping hunks")
+        expected = int(m.group(1)) - 1 if int(m.group(1)) > 0 else 0
+        i += 1
+        hunk = []
+        while i < len(patch_lines) and not patch_lines[i].startswith("@@ "):
+            hunk.append(patch_lines[i])
+            i += 1
+        # Like `git apply`, tolerate pure line-number drift: upstream inserting
+        # or deleting lines above a hunk must not fail verification when the
+        # hunk's old side (context + deleted lines) still matches verbatim.
+        # Find the match nearest the recorded start; no match = real conflict.
+        old_side = [line[1:] for line in hunk if line[:1] in (" ", "-")]
+        candidates = [
+            at for at in range(pos, len(src) - len(old_side) + 1)
+            if src[at:at + len(old_side)] == old_side
+        ] if old_side else [max(pos, min(expected, len(src)))]
+        if not candidates:
+            raise SystemExit(
+                f"{rel}: context mismatch near upstream line {expected + 1}: "
+                f"{old_side[0]!r}" if old_side else f"{rel}: empty hunk")
+        start = min(candidates, key=lambda at: abs(at - expected))
         out.extend(src[pos:start])
         pos = start
-        i += 1
-        while i < len(patch_lines) and not patch_lines[i].startswith("@@ "):
-            line = patch_lines[i]
+        for line in hunk:
             tag, body = line[:1], line[1:]
             if tag == " ":
-                if pos >= len(src) or src[pos] != body:
-                    raise SystemExit(f"{rel}: context mismatch at upstream line {pos + 1}: {body!r}")
                 out.append(body)
                 pos += 1
             elif tag == "-":
-                if pos >= len(src) or src[pos] != body:
-                    raise SystemExit(f"{rel}: deleted-line mismatch at upstream line {pos + 1}: {body!r}")
                 pos += 1
             elif tag == "+":
                 out.append(body)
@@ -47,7 +58,6 @@ def apply_in_memory(original: str, patch_lines, rel: str) -> str:
                 pass
             else:
                 raise SystemExit(f"{rel}: bad patch line {line!r}")
-            i += 1
     out.extend(src[pos:])
     return "".join(out)
 
