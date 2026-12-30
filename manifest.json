@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T01:17:43+00:00",
+  "updatedAt": "2026-12-30T07:24:54+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
-    "version": "3.6.9",
-    "tag": "v3.6.9",
+    "version": "3.6.11",
+    "tag": "v3.6.11",
     "sourceUrl": "https://github.com/isaac-btw/AmericasLauncher",
-    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.6.9"
+    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.6.11"
   },
   "components": {
     "vodka-continued": {
@@ -60,13 +60,13 @@
     "tequila": {
       "name": "Tequila",
       "variant": "windows-x64",
-      "version": "v0.8.2",
+      "version": "v1.0.0",
       "sourceUrl": "https://github.com/recompdev/tequila",
       "file": "tequila-win64.zip",
-      "assetUrl": "https://github.com/recompdev/tequila/releases/download/v0.8.2/tequila-win64.zip",
-      "sha256": "0c89233fc3aa6e0a773ff66c058f27b1f7254201473caa4674898bc4fbf0da74",
+      "assetUrl": "https://github.com/recompdev/tequila/releases/download/v1.0.0/tequila-win64.zip",
+      "sha256": "fa83e5d848ab4515a8db3a1ff28c05edd40586eb131fa777269af8dbef4d3111",
       "sha256Source": "release-digest",
-      "size": 72649220,
+      "size": 75747711,
       "prerelease": false
     },
     "kerosene-larp": {
