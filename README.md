@@ -29,10 +29,10 @@
 
 | 组件 | 版本 | 作用 | 自动更新 |
 |---|---|---|---|
-| [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（离线补丁版） | 跟随上游最新 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 | ✅ 每 6 小时追上游 Release |
-| [vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) | 1.1.3 stable | runner：实际运行游戏的兼容层，已预装激活 | ✅ 追 git.gtahub.st 最新 stable |
+| [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（离线补丁版） | v3.6.11 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 | ✅ 每 6 小时追上游 Release |
+| [vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) | 1.1.4 stable | runner：实际运行游戏的兼容层，已预装激活 | ✅ 追 git.gtahub.st 最新 stable |
 | 运行库全套 | D3D12 Agility / SDL3 / DLSS / Streamline / FSR / XeSS 等 | 预置在 runner 目录，首次启动零下载（来源：Microsoft/NVIDIA/AMD/Intel/SDL 官方钉版） | ⚠️ 随 vodka-continued 的 get-runtimes 清单更新时同步 |
-| [VISE](https://github.com/letilav0/VISE) + [Kerosene](https://github.com/ACDevkit/Kerosene) 修改器 | VISE v1.2.1（内置 Kerosene） | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 | ✅ 追 VISE Release，Kerosene 随其 bundle 一起更新（独立 Kerosene 版本也单独追踪监测） |
+| [VISE](https://github.com/letilav0/VISE) + [Kerosene](https://github.com/ACDevkit/Kerosene) 修改器 | VISE v1.2.2（内置 Kerosene） | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 | ✅ 追 VISE Release，Kerosene 随其 bundle 一起更新（独立 Kerosene 版本也单独追踪监测） |
 | [larp-exit-game](https://github.com/Geofferey/larp-exit-game) | v0.1.1 | 暂停菜单显示 Exit Game 并真正退出（原版点退出是重载存档） | ✅ 追 GitHub Release |
 
 ## ⌨️ 快捷键
@@ -105,7 +105,8 @@
 | `scripts/make_package.py` | 组装离线 zip（`--vodka-bundle` 预装 runner/运行库/修改器） |
 | `scripts/fetch_runtimes.py` / `fetch_mods.py` | 按钉版 URL + SHA-256 拉运行库与 VISE/larp-exit-game |
 | `.github/workflows/track-upstream.yml` | 每 6 小时追溯更新 → 提交 manifest → 触发构建 |
-| `.github/workflows/build-release.yml` | windows-latest 构建中文 vodka-bundle 并发布 Release |
+| `scripts/update_readme_versions.py` | 发版后从 manifest 同步 README 组件表版本号 |
+| `.github/workflows/build-release.yml` | windows-latest 构建中文 vodka-bundle、发布 Release 并同步 README 下载链接与组件版本 |
 
 上游日更频繁，完整 fork 的冲突面是整个代码库；补丁形态把冲突面压缩到 7 个文件、约 10 处锚点，CI 里 `git apply --check` 失败就明确报错停发，不会静默发坏包。代价是补丁冲突时需人工 rebase。
 

@@ -127,17 +127,20 @@ jobs:
           draft: false
           prerelease: false
 
-      - name: Update README one-click link to this version
+      - name: Update README one-click link and component versions
         shell: pwsh
         run: |
           $tag = "${{ steps.ver.outputs.tag }}"
+          python scripts/update_readme_versions.py
+          if ($LASTEXITCODE -ne 0) { throw "update_readme_versions failed" }
           $readme = Get-Content README.md -Raw
           $new = $readme -replace 'releases/latest/download/AmericasLauncher-v[0-9.]+-zh-CN\.zip', "releases/latest/download/AmericasLauncher-$tag-zh-CN.zip"
-          if ($new -ne $readme) {
-            Set-Content README.md $new -NoNewline
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md
-            git commit -m "README: one-click link -> $tag"
+          if ($new -ne $readme) { Set-Content README.md $new -NoNewline }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "README: one-click link and component versions -> $tag"
             git push
-          } else { Write-Host "README link already current" }
+          } else { Write-Host "README already current" }
