@@ -253,7 +253,7 @@ diff --git a/src/AmericasLauncher/Models/AppConfig.cs b/src/AmericasLauncher/Mod
 diff --git a/src/AmericasLauncher/MainWindow.xaml.cs b/src/AmericasLauncher/MainWindow.xaml.cs
 --- a/src/AmericasLauncher/MainWindow.xaml.cs
 +++ b/src/AmericasLauncher/MainWindow.xaml.cs
-@@ -1732,6 +1732,12 @@
+@@ -1733,6 +1733,12 @@
  
      private async void CheckLauncherUpdate_Click(object sender, RoutedEventArgs e)
      {
@@ -266,7 +266,7 @@ diff --git a/src/AmericasLauncher/MainWindow.xaml.cs b/src/AmericasLauncher/Main
          _launcherCheckGeneration++;
          CheckLauncherUpdateButton.IsEnabled = false;
          OpenReleaseButton.Visibility = Visibility.Collapsed;
-@@ -1870,6 +1876,8 @@
+@@ -1871,6 +1877,8 @@
  
      private async Task AutoCheckUpdateAsync()
      {
@@ -372,7 +372,7 @@ diff --git a/src/AmericasLauncher/MainWindow.Vodka.cs b/src/AmericasLauncher/Mai
              downloadAll.IsEnabled = !busy && hasSource;
              shaderReplace.IsEnabled = !busy && _launchCts == null && (!isRdna || hasSource);
              if (!hasSource)
-@@ -1082,7 +1082,18 @@
+@@ -1120,7 +1120,18 @@
              show(line);
          }
          _runtimeDownloads++;
