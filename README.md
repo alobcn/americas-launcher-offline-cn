@@ -11,7 +11,7 @@
 
 ## ⬇️ 一键下载
 
-### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-v3.6.9-zh-CN.zip)
+### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-v3.6.11-zh-CN.zip)
 
 ### 👉 网络不畅？[迅雷网盘镜像下载](https://pan.xunlei.com/s/VPA0xEZemVWYuVB6BCrM5_ItA1?pwd=3327)（提取码 3327）
 
