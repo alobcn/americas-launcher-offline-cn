@@ -17,6 +17,10 @@ concurrency:
   group: track-upstream
   cancel-in-progress: false
 
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
   track:
     runs-on: ubuntu-latest

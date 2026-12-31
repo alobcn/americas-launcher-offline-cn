@@ -30,13 +30,20 @@ import pathlib
 import subprocess
 import sys
 
+# Windows CI stdout defaults to cp1252; summary lines contain emoji.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATCH = ROOT / "patches" / "0001-offline-mode.patch"
 SUMMARY = ROOT / "auto-rebase-summary.md"
 
 
 def run(cmd, cwd=None):
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return proc.returncode, (proc.stdout + proc.stderr).strip()
 
 
