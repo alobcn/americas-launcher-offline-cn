@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T23:33:53+00:00",
+  "updatedAt": "2026-12-31T01:15:37+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
     "version": "3.6.13",
@@ -72,25 +72,25 @@
     "kerosene-larp": {
       "name": "Kerosene (larp)",
       "variant": "larp",
-      "version": "v0.15.5-alpha",
+      "version": "v0.15.6-alpha",
       "sourceUrl": "https://github.com/ACDevkit/Kerosene",
-      "file": "Kerosene-0.15.5-alpha-larp.zip",
-      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.5-alpha/Kerosene-0.15.5-alpha-larp.zip",
-      "sha256": "d8c1159554286f4cb423ab3f9dc8732b1d1e8a0ceef175598af71cc74eb6534f",
+      "file": "Kerosene-0.15.6-alpha-larp.zip",
+      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.6-alpha/Kerosene-0.15.6-alpha-larp.zip",
+      "sha256": "d5939128c350caaef0a663e2f0640976e5e2b472497ea755ed08a469c24d61b0",
       "sha256Source": "release-digest",
-      "size": 13324806,
+      "size": 13336416,
       "prerelease": false
     },
     "kerosene-victory-darner": {
       "name": "Kerosene (victory-darner)",
       "variant": "victory-darner",
-      "version": "v0.15.5-alpha",
+      "version": "v0.15.6-alpha",
       "sourceUrl": "https://github.com/ACDevkit/Kerosene",
-      "file": "Kerosene-0.15.5-alpha-victory-darner.zip",
-      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.5-alpha/Kerosene-0.15.5-alpha-victory-darner.zip",
-      "sha256": "602a640a27c4ccfacbbb2aa9e0bfa9a93eae3d27cae3893f09a11299175d25a2",
+      "file": "Kerosene-0.15.6-alpha-victory-darner.zip",
+      "assetUrl": "https://github.com/ACDevkit/Kerosene/releases/download/v0.15.6-alpha/Kerosene-0.15.6-alpha-victory-darner.zip",
+      "sha256": "54d17ee246ee80468eaadd775a29d655be0469d938ea8db355cb40be44171d55",
       "sha256Source": "release-digest",
-      "size": 12137867,
+      "size": 12149482,
       "prerelease": false
     },
     "homestead": {
