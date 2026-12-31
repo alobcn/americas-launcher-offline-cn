@@ -51,11 +51,18 @@ jobs:
             https://github.com/isaac-btw/AmericasLauncher.git upstream
           if ($LASTEXITCODE -ne 0) { throw "upstream clone failed" }
 
-      - name: Verify patches apply cleanly
+      - name: Verify patches apply cleanly (auto-rebase if anchors still match)
         shell: pwsh
         run: |
-          python scripts/verify_patches.py upstream
-          if ($LASTEXITCODE -ne 0) { throw "patch verification failed; rebase patches/ by hand" }
+          # Fail-closed auto-repair: if the pinned patch no longer matches
+          # upstream context, regenerate it (only succeeds when every anchor
+          # in generate_patch.py still matches exactly), then re-verify with
+          # verify_patches.py + git apply --check. Any failure stops the
+          # release and names the conflicting anchor in the run summary.
+          # A regenerated patch is committed back only in the post-release
+          # step, i.e. after compile + publish succeed.
+          python scripts/auto_rebase_patch.py upstream
+          if ($LASTEXITCODE -ne 0) { throw "patch verification/auto-rebase failed; see run summary for the conflicting anchor, rebase by hand" }
           Push-Location upstream
           foreach ($p in Get-ChildItem ../patches/*.patch) {
             git apply --check $p.FullName
@@ -138,9 +145,16 @@ jobs:
           if ($new -ne $readme) { Set-Content README.md $new -NoNewline }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          # Commit an auto-rebased patch back only now: compile + publish
+          # above already succeeded, so the regenerated patch is proven.
+          git add README.md patches/0001-offline-mode.patch
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
-            git commit -m "README: one-click link and component versions -> $tag"
+            $changed = git diff --cached --name-only
+            if ($changed -contains "patches/0001-offline-mode.patch") {
+              git commit -m "auto-rebase offline patch to $tag; README link and component versions -> $tag"
+            } else {
+              git commit -m "README: one-click link and component versions -> $tag"
+            }
             git push
-          } else { Write-Host "README already current" }
+          } else { Write-Host "README and patch already current" }

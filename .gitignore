@@ -4,3 +4,4 @@ upstream/
 *.zip
 __pycache__/
 build/
+auto-rebase-summary.md
