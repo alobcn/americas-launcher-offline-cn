@@ -11,7 +11,7 @@
 
 ## ⬇️ 一键下载
 
-### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-v3.6.11-zh-CN.zip)
+### 👉 [下载最新完全离线中文包（约 500MB）](https://github.com/alobcn/americas-launcher-offline-cn/releases/latest/download/AmericasLauncher-v3.6.13-zh-CN.zip)
 
 ### 👉 网络不畅？[迅雷网盘镜像下载](https://pan.xunlei.com/s/VPA0xEZemVWYuVB6BCrM5_ItA1?pwd=3327)（提取码 3327）
 
@@ -37,8 +37,8 @@
 
 | 组件 | 版本 | 作用 | 自动更新 |
 |---|---|---|---|
-| [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（离线补丁版） | v3.6.11 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 | ✅ 每 6 小时追上游 Release |
-| [vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) | 1.1.4 stable | runner：实际运行游戏的兼容层，已预装激活 | ✅ 追 git.gtahub.st 最新 stable |
+| [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（离线补丁版） | v3.6.13 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 | ✅ 每 6 小时追上游 Release |
+| [vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) | 1.1.5 stable | runner：实际运行游戏的兼容层，已预装激活 | ✅ 追 git.gtahub.st 最新 stable |
 | 运行库全套 | D3D12 Agility / SDL3 / DLSS / Streamline / FSR / XeSS 等 | 预置在 runner 目录，首次启动零下载（来源：Microsoft/NVIDIA/AMD/Intel/SDL 官方钉版） | ⚠️ 随 vodka-continued 的 get-runtimes 清单更新时同步 |
 | [VISE](https://github.com/letilav0/VISE) + [Kerosene](https://github.com/ACDevkit/Kerosene) 修改器 | VISE v1.2.2（内置 Kerosene） | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 | ✅ 追 VISE Release，Kerosene 随其 bundle 一起更新（独立 Kerosene 版本也单独追踪监测） |
 | [larp-exit-game](https://github.com/Geofferey/larp-exit-game) | v0.1.1 | 暂停菜单显示 Exit Game 并真正退出（原版点退出是重载存档） | ✅ 追 GitHub Release |
