@@ -168,6 +168,7 @@ python3 scripts/verify_patches.py /tmp/upstream
 | 补丁对上游干净 apply、zip 完整性、关键文件清单 | ✅ 本地构建验证 |
 | 断网首启零下载 | ✅ 实机验证通过（2026-12-30） |
 | VISE/Kerosene 修改器菜单实机（F4） | ✅ 实机验证通过（2026-12-30） |
+| Exit Game（暂停菜单真正退出） | ✅ 实机验证通过（2026-12-30） |
 | Actions 自动构建发布（v3.6.8） | ✅ 首跑成功，一键链接可达 |
 
 </details>

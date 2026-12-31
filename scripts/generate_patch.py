@@ -74,6 +74,15 @@ def edits(upstream: pathlib.Path):
         "        }\n",
         rel,
     )
+    # 3b. Global mod likes (v3.6.13): InitializeModLikes force-fetches counts
+    #     from Cloudflare Workers on startup; never initialize it offline.
+    text = replace_once(
+        text,
+        "        InitializeModLikes();\n",
+        "        // Offline fork: mod likes sync with Cloudflare on startup; skip entirely.\n"
+        "        if (!OfflineMode.Enabled) InitializeModLikes();\n",
+        rel,
+    )
     yield rel, read(rel), text
 
     # 4. Port Status tab: no PortWatch fetch.
@@ -156,11 +165,13 @@ def edits(upstream: pathlib.Path):
     text = read(rel)
     text = replace_once(
         text,
-        "    public static string VodkaContinuedRoot => string.IsNullOrWhiteSpace(VodkaContinuedDir) ? DefaultVodkaContinuedRoot : VodkaContinuedDir;\n",
+        "    public static string VodkaContinuedRoot => RunnerInstallPaths.Resolve(RunnerIds.VodkaContinued,\n"
+        "        DefaultVodkaContinuedRoot, VodkaContinuedDir);\n",
         "    // Offline fork: a bundled preinstalled copy (runners/vodka-continued) wins over the\n"
         "    // LocalAppData default, keeping runner, runtimes, data and cache inside the package.\n"
-        "    public static string VodkaContinuedRoot => !string.IsNullOrWhiteSpace(VodkaContinuedDir) ? VodkaContinuedDir\n"
-        "        : OfflineMode.BundledVodkaContinuedDir ?? DefaultVodkaContinuedRoot;\n",
+        "    // Explicit/configured locations still win via RunnerInstallPaths.Resolve.\n"
+        "    public static string VodkaContinuedRoot => RunnerInstallPaths.Resolve(RunnerIds.VodkaContinued,\n"
+        "        OfflineMode.BundledVodkaContinuedDir ?? DefaultVodkaContinuedRoot, VodkaContinuedDir);\n",
         rel,
     )
     yield rel, read(rel), text
