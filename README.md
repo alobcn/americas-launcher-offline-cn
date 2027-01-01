@@ -40,7 +40,7 @@
 | [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher)（离线补丁版） | v3.7.2 | 启动器：默认中文、便携模式、关自动更新、全部下载改为本地包 | ✅ 每 6 小时追上游 Release |
 | [vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) | 1.1.5 stable | runner：实际运行游戏的兼容层，已预装激活 | ✅ 追 git.gtahub.st 最新 stable |
 | 运行库全套 | D3D12 Agility / SDL3 / DLSS / Streamline / FSR / XeSS 等 | 预置在 runner 目录，首次启动零下载（来源：Microsoft/NVIDIA/AMD/Intel/SDL 官方钉版） | ⚠️ 随 vodka-continued 的 get-runtimes 清单更新时同步 |
-| [VISE](https://github.com/letilav0/VISE) + [Kerosene](https://github.com/ACDevkit/Kerosene) 修改器 | VISE v1.2.5（内置 Kerosene） | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 | ✅ 追 VISE Release，Kerosene 随其 bundle 一起更新（独立 Kerosene 版本也单独追踪监测） |
+| [VISE](https://github.com/letilav0/VISE) + [Kerosene](https://github.com/ACDevkit/Kerosene) 修改器 | VISE v1.2.6（内置 Kerosene） | 兼容面最广的 loader + 简体中文 trainer，唯一默认修改器 | ✅ 追 VISE Release，Kerosene 随其 bundle 一起更新（独立 Kerosene 版本也单独追踪监测） |
 | [larp-exit-game](https://github.com/Geofferey/larp-exit-game) | v0.1.1 | 暂停菜单显示 Exit Game 并真正退出（原版点退出是重载存档） | ✅ 追 GitHub Release |
 
 ## ⌨️ 快捷键
