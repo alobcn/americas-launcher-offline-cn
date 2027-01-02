@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2027-01-02T01:15:18+00:00",
+  "updatedAt": "2027-01-02T07:11:59+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
     "version": "3.7.4",
@@ -60,13 +60,13 @@
     "tequila": {
       "name": "Tequila",
       "variant": "windows-x64",
-      "version": "v1.1.0",
+      "version": "v2.0.0",
       "sourceUrl": "https://github.com/recompdev/tequila",
       "file": "tequila-win64.zip",
-      "assetUrl": "https://github.com/recompdev/tequila/releases/download/v1.1.0/tequila-win64.zip",
-      "sha256": "9c0351a85e716320be1e4ea5a320f755bcdf99bf065fac2903d67f9c13cc340a",
+      "assetUrl": "https://github.com/recompdev/tequila/releases/download/v2.0.0/tequila-win64.zip",
+      "sha256": "76a857c0177b141c00ba264ee079a013b180017a6e5d3025614e9a40da42ce6c",
       "sha256Source": "release-digest",
-      "size": 92582592,
+      "size": 100881458,
       "prerelease": false
     },
     "kerosene-larp": {
