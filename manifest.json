@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updatedAt": "2027-01-02T07:11:59+00:00",
+  "updatedAt": "2027-01-02T13:00:33+00:00",
   "upstream": {
     "repo": "isaac-btw/AmericasLauncher",
-    "version": "3.7.4",
-    "tag": "v3.7.4",
+    "version": "3.7.5",
+    "tag": "v3.7.5",
     "sourceUrl": "https://github.com/isaac-btw/AmericasLauncher",
-    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.7.4"
+    "releaseUrl": "https://github.com/isaac-btw/AmericasLauncher/releases/tag/v3.7.5"
   },
   "components": {
     "vodka-continued": {
@@ -96,25 +96,25 @@
     "homestead": {
       "name": "Homestead",
       "variant": "windows",
-      "version": "v0.6.1",
+      "version": "v0.6.2",
       "sourceUrl": "https://git.gtahub.st/seven/homestead",
-      "file": "Homestead-0.6.1.zip",
-      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.6.1/Homestead-0.6.1.zip",
-      "sha256": "8783fdca5db97ec736a3a6ef4d83e5ce07c798e09a42536ef37efe2bee4efb86",
+      "file": "Homestead-0.6.2.zip",
+      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.6.2/Homestead-0.6.2.zip",
+      "sha256": "d184f286d1880555fa8295b605ec9f62c3a41549dd5cf22849f292cc6d1c4365",
       "sha256Source": "SHA256SUMS.txt",
-      "size": 79050825,
+      "size": 79208325,
       "prerelease": false
     },
     "homestead-pengvin": {
       "name": "Homestead (PengVIn)",
       "variant": "pengvin",
-      "version": "v0.6.1",
+      "version": "v0.6.2",
       "sourceUrl": "https://git.gtahub.st/seven/homestead",
-      "file": "Homestead-0.6.1-pengvin.zip",
-      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.6.1/Homestead-0.6.1-pengvin.zip",
-      "sha256": "7334787232e780c0abd8c498aa464cd2d97d6bbb00bfe34db47975830eeac92a",
+      "file": "Homestead-0.6.2-pengvin.zip",
+      "assetUrl": "https://git.gtahub.st/seven/homestead/releases/download/v0.6.2/Homestead-0.6.2-pengvin.zip",
+      "sha256": "d77a20a0891cf9651359c9316f939d40faa58f5f15bcd0384dbb2ce1ec966cd7",
       "sha256Source": "SHA256SUMS.txt",
-      "size": 77967256,
+      "size": 78109620,
       "prerelease": false
     },
     "vise": {
